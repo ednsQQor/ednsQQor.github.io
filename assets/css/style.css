@@ -703,6 +703,28 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   color: var(--text);
 }
 
+/* code blocks rendered client-side by marked.js (decrypted time-lock writeups):
+   plain <pre><code class="language-*"> with no rouge .highlight wrapper. Give
+   them the same box + horizontal scroll so long lines don't overflow the page. */
+.writeup-content pre:not(.highlight) {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 1.4em 0;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.writeup-content pre:not(.highlight) code {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+  color: var(--text);
+}
+
 .copy-btn {
   position: absolute;
   top: 10px;

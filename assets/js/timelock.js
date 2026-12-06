@@ -74,8 +74,48 @@
       }
     }
     buildTOC();
+    // main.js runs initToc() on DOMContentLoaded while this content is still
+    // encrypted/empty, so it marks the layout `no-toc` (single column). Now that
+    // the real content exists, restore the two-column layout if there's a TOC.
+    var layout = document.getElementById("tl-writeup");
+    if (layout) layout.classList.toggle("no-toc", content.querySelectorAll("h2, h3").length < 2);
     box.style.display = "none";
     writeup.hidden = false;
+    initScrollSpy();
+  }
+
+  // Scrollspy for the decrypted TOC (main.js's own ran before decryption).
+  function initScrollSpy() {
+    if (!toc) return;
+    var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) {
+      var id = decodeURIComponent((a.getAttribute("href") || "").replace(/^#/, ""));
+      if (id) map[id] = a;
+    });
+    var headings = Array.prototype.slice.call(content.querySelectorAll("h2, h3"))
+      .filter(function (h) { return h.id && map[h.id]; });
+    if (!headings.length) return;
+    var current = null;
+    function onScroll() {
+      var active = headings[0].id;
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top - 90 <= 0) active = headings[i].id;
+        else break;
+      }
+      if (active === current) return;
+      current = active;
+      links.forEach(function (a) { a.classList.remove("is-active"); });
+      if (map[active]) map[active].classList.add("is-active");
+    }
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }, { passive: true });
+    onScroll();
   }
 
   function attempt() {
