@@ -71,6 +71,7 @@ exclude:
   - node_modules/
   - scripts/
   - README.md
+  - CLAUDE.md
   - LICENSE
   - "*.gemspec"
   - deploy.bat
