@@ -52,6 +52,7 @@ Body starts with the HTB link line, then top-level sections separated by `---`, 
 
 - No `# Title` H1 in the body (the layout already renders title + badges). No "Machine Information" table, no "Flags" section.
 - **Always a blank line before every `---`.** `text\n---` turns the text into a heading (Setext) and pollutes the TOC.
+- Code fences: use languages Rouge knows (`python`, `bash`, `sh`, `json`, `php`…). ` ```python3 ` gets no highlighting; close fences with exactly three backticks.
 - Voice: the user's own plain, direct English in first-person plural ("We can see…", "We will…"). Fix typos and grammar, but **no em dashes (—) and no flowery AI phrasing** ("basically", "turns out", "neon sign", "dead end"…). Keep code blocks and technical content exactly as written.
 
 Front matter:
